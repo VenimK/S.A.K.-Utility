@@ -293,6 +293,13 @@ jobs:
       shell: pwsh
       run: '& scripts/run_portable_e2e_smoke.ps1 -PackageRoot "build/Release/clean-smoke-extract"'
 
+    - name: Upload test build (fork-only test branch)
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+      with:
+        name: sak-test-build
+        path: build/Release/SAK-Utility-v*-Windows-x64.zip
+        if-no-files-found: error
+
     - name: The checkout is still the committed tree (before readiness)
       shell: pwsh
       run: |
